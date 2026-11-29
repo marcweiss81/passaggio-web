@@ -3,6 +3,9 @@
 ## Marc's permanent global rules (all of Claude, every repo and session)
 - Give every time in Marc's local time: Sydney (AEDT, UTC+11; AEST, UTC+10). Convert UTC first.
 - Always open links in an external browser, never in Claude's built-in browser pane.
+- **Requests to Marc (Marc, 29 Nov 2026).** Put anything you need from Marc (a decision, an action
+  on a device, an answer) in its own section: a bold heading, then one bullet per request, each
+  starting with the action in bold.
 - **Visuals are Codex's, never Claude's (Marc, Oct 29).** Claude never designs, redesigns or
   implements visuals in any build: logo, icons, layout, spacing, colours, fonts, animation,
   artwork or the look of a screen, and neither do agents Claude starts. If a task would touch
