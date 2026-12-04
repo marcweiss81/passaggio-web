@@ -39,7 +39,7 @@ body {
   background: var(--bg);
   color: var(--bone);
   font-family: var(--font);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.6;
   letter-spacing: -0.005em;
   overflow-x: hidden;
@@ -302,9 +302,9 @@ details p { color: var(--text-2); margin: 0 0 14px; }
   .download-card { grid-template-columns: 1.4fr 1fr; align-items: start; }
 }
 @media (max-width: 760px) {
-  body { font-size: 16px; }
-  .menu-btn { display: inline-block; }
-  .nav {
+  body { font-size: 1rem; }
+  .menu-ready .menu-btn { display: inline-block; }
+  .menu-ready .nav {
     display: none;
     position: absolute;
     left: 0; right: 0; top: 100%;
@@ -315,7 +315,7 @@ details p { color: var(--text-2); margin: 0 0 14px; }
     background: rgba(9, 9, 8, 0.97);
     border-bottom: 1px solid var(--divider);
   }
-  .nav.open { display: flex; }
+  .menu-ready .nav.open { display: flex; }
   .nav a { padding: 12px 10px; font-size: 1.05rem; text-align: center; }
   .nav .cta { margin: 8px 0 0; justify-content: center; display: flex; }
   .hero { padding: 56px 0 40px; }

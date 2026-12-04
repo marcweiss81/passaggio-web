@@ -9,6 +9,7 @@
     const button = document.querySelector(".menu-btn");
     const nav = document.querySelector(".nav");
     if (!button || !nav) return;
+    button.closest(".site-header").classList.add("menu-ready");
     button.addEventListener("click", function () {
       const open = nav.classList.toggle("open");
       button.setAttribute("aria-expanded", open ? "true" : "false");
@@ -31,13 +32,17 @@
     });
   }
 
+  function pagePath(url) {
+    const path = new URL(url, location.href).pathname.replace(/\/$/, "").replace(/\.html$/, "");
+    return path === "/index" ? "/" : path || "/";
+  }
+
   function markCurrentPage() {
-    const path = location.pathname.replace(/\/index\.html$/, "/");
+    const path = pagePath(location.href);
     document.querySelectorAll(".nav a, .site-footer nav a").forEach(function (link) {
-      const href = link.getAttribute("href") || "";
-      if (href.indexOf("#") === 0 || href.indexOf("http") === 0) return;
-      const target = new URL(href, location.href).pathname.replace(/\/index\.html$/, "/");
-      if (target === path) link.setAttribute("aria-current", "page");
+      if (link.origin === location.origin && pagePath(link.href) === path) {
+        link.setAttribute("aria-current", "page");
+      }
     });
   }
 
