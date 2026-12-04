@@ -4,7 +4,6 @@
 
   const RELEASES_API =
     "https://api.github.com/repos/marcweiss81/passaggio-releases/releases/tags/latest";
-  const RELEASES_PAGE = "https://github.com/marcweiss81/passaggio-releases/releases/latest";
 
   function setupMenu() {
     const button = document.querySelector(".menu-btn");
@@ -42,41 +41,34 @@
     });
   }
 
-  function formatSize(bytes) {
-    return (bytes / (1024 * 1024)).toFixed(0) + " MB";
-  }
-
-  function formatDate(iso) {
-    const date = new Date(iso);
-    return date.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
-  }
-
-  function newestApk(assets) {
-    return assets
-      .filter(function (asset) { return /\.apk$/i.test(asset.name); })
-      .sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); })[0];
-  }
-
   function fillDownload() {
     const link = document.getElementById("apk-link");
-    const meta = document.getElementById("apk-meta");
     if (!link) return;
     fetch(RELEASES_API, { headers: { Accept: "application/vnd.github+json" } })
       .then(function (response) { return response.ok ? response.json() : null; })
       .then(function (release) {
-        if (!release || !release.assets) return;
-        const apk = newestApk(release.assets);
+        if (!release || !Array.isArray(release.assets)) return;
+        const apk = release.assets.find(function (asset) {
+          return asset.name === "passaggio.apk" && asset.browser_download_url === link.href;
+        });
         if (!apk) return;
-        link.href = apk.browser_download_url;
-        link.textContent = "Download " + apk.name;
-        if (meta) {
-          meta.textContent =
-            formatSize(apk.size) + " · built " + formatDate(apk.created_at) +
-            " · SHA-256 " + (apk.digest || "").replace("sha256:", "").slice(0, 16) + "…";
+        const meta = document.getElementById("apk-meta");
+        const uploaded = new Date(apk.updated_at);
+        if (meta && Number.isFinite(apk.size) && apk.size > 0 && Number.isFinite(uploaded.getTime())) {
+          const date = uploaded.toLocaleDateString("en-AU", {
+            day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Sydney"
+          });
+          meta.textContent = Math.round(apk.size / 1000000) + " MB · Updated " + date;
+          meta.hidden = false;
+        }
+        const checksum = document.getElementById("apk-checksum");
+        if (checksum && /^sha256:[a-f0-9]{64}$/i.test(apk.digest || "")) {
+          checksum.querySelector("code").textContent = apk.digest.slice(7);
+          checksum.hidden = false;
         }
       })
       .catch(function () {
-        link.href = RELEASES_PAGE;
+        // The official link and manual checksum instructions also work offline from the API.
       });
   }
 
